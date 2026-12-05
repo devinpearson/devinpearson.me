@@ -22,7 +22,7 @@ const projects = [
   {
     name: 'More Toastmasters tools',
     description:
-      'Seven free tools for clubs and leaders, from contest tallying and meeting procedure training to invoices, short links and a December speaking challenge.',
+      'Free tools for clubs and leaders, from contest tallying and meeting procedure training to a new-member path, invoices, short links and a December speaking challenge.',
     link: { href: '/toastmasters', label: 'See all Toastmasters tools' },
     logo: iconAcademicCap,
   },

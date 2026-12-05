@@ -4,6 +4,7 @@ import Link from 'next/link'
 
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
+import iconAcademicCap from '@/images/icons/academic-cap.svg'
 import iconCalendar from '@/images/icons/calendar.svg'
 import iconChartBar from '@/images/icons/chart-bar.svg'
 import iconCodeBracket from '@/images/icons/code-bracket.svg'
@@ -82,6 +83,17 @@ const tools: Array<Tool> = [
     logo: iconScale,
   },
   {
+    name: 'Take the Floor',
+    description:
+      'A step-by-step path through a new member’s first 90 days: mentor assigned, Ice Breaker booked, first role taken.',
+    audience: 'New members and their mentors',
+    link: {
+      href: 'https://floor.devinpearson.me',
+      label: 'floor.devinpearson.me',
+    },
+    logo: iconAcademicCap,
+  },
+  {
     name: 'Toasty Invoices',
     description:
       'Membership invoices with dues and pro-rata amounts worked out for you.',
@@ -108,7 +120,7 @@ function LinkIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 export const metadata: Metadata = {
   title: 'Toastmasters tools',
   description:
-    'Free tools I build for Toastmasters clubs and leaders: performance dashboards, an API, contest tallying, meeting procedure training, invoices, short links and a December speaking challenge.',
+    'Free tools I build for Toastmasters clubs and leaders: performance dashboards, an API, contest tallying, meeting procedure training, a new-member path, invoices, short links and a December speaking challenge.',
 }
 
 export default function Toastmasters() {
