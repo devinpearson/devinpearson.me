@@ -37,7 +37,9 @@ for path in /api/health / /about /articles /speaking /feed.xml; do
 done
 
 # next/image needs sharp's native binaries; without them it serves the original unresized.
-image_path=$(curl -s "http://127.0.0.1:${port}/" | grep -o '/_next/image?url=[^" ]*' | head -1 | sed 's/&amp;/\&/g')
+# sed reads all of grep's output: `head -1` would close the pipe early, and under pipefail
+# grep's SIGPIPE fails the script whenever the page has enough image URLs.
+image_path=$(curl -s "http://127.0.0.1:${port}/" | grep -o '/_next/image?url=[^" ]*' | sed -n '1{s/&amp;/\&/g;p;}')
 image_type=$(curl -s -o /dev/null -H 'Accept: image/webp' -w '%{content_type}' "http://127.0.0.1:${port}${image_path}")
 echo "${image_type} ${image_path}"
 [[ -n "$image_path" && "$image_type" == image/webp ]] || fail=1
