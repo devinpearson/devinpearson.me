@@ -6,6 +6,17 @@ export const siteUrl = (
 
 export const blogUrl = 'https://blog.devinpearson.me'
 
+// The blog's RSS feed. /feed.xml on this site redirects here (see next.config.mjs).
+export const blogFeedUrl = `${blogUrl}/rss/`
+
+export const contactEmail = 'devin@devinpearson.me'
+
+export function mailto(subject?: string) {
+  return subject
+    ? `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`
+    : `mailto:${contactEmail}`
+}
+
 export const siteName = 'Devin Pearson'
 
 export const siteTitle =

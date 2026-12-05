@@ -2,15 +2,18 @@ import { useId } from 'react'
 
 export function Section({
   title,
+  id: sectionId,
   children,
 }: {
   title: string
+  id?: string
   children: React.ReactNode
 }) {
   let id = useId()
 
   return (
     <section
+      id={sectionId}
       aria-labelledby={id}
       className="md:border-l md:border-zinc-100 md:pl-6 md:dark:border-zinc-700/40"
     >

@@ -4,6 +4,7 @@ import Link from 'next/link'
 
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
+import { mailto } from '@/lib/site'
 import iconAcademicCap from '@/images/icons/academic-cap.svg'
 import iconCalendar from '@/images/icons/calendar.svg'
 import iconChartBar from '@/images/icons/chart-bar.svg'
@@ -152,7 +153,21 @@ export default function Toastmasters() {
           </Card>
         ))}
       </ul>
-      <p className="mt-20 max-w-2xl text-base text-zinc-600 dark:text-zinc-400">
+      <div className="mt-20 max-w-2xl rounded-2xl border border-zinc-100 p-6 text-sm text-zinc-600 dark:border-zinc-700/40 dark:text-zinc-400">
+        <p>
+          These tools are free and unofficial. They are independent projects and
+          are not affiliated with or endorsed by Toastmasters International.
+        </p>
+        <p className="mt-4">
+          <Link
+            href={mailto('Toastmasters tools feedback')}
+            className="font-medium text-teal-500 hover:text-teal-600 dark:text-teal-400 dark:hover:text-teal-300"
+          >
+            Suggest a feature or report a problem
+          </Link>
+        </p>
+      </div>
+      <p className="mt-12 max-w-2xl text-base text-zinc-600 dark:text-zinc-400">
         I write about the thinking behind these tools, and about Toastmasters
         data and leadership, on my blog,{' '}
         <Link

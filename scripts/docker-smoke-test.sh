@@ -30,10 +30,18 @@ if [[ "$(docker inspect -f '{{.State.Health.Status}}' "$name")" != healthy ]]; t
 fi
 
 fail=0
-for path in /api/health / /about /articles /speaking /feed.xml; do
+for path in /api/health / /about /speaking /toastmasters /articles/better-temperature-measurements; do
   code=$(curl -sL -o /dev/null -w '%{http_code}' "http://127.0.0.1:${port}${path}")
   echo "${code} ${path}"
   [[ "$code" == 200 ]] || fail=1
+done
+
+# The retired Articles index and the RSS feed redirect to the blog. Don't follow them: the
+# blog is another server, and this test checks the image.
+for path in /articles /feed.xml; do
+  code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${port}${path}")
+  echo "${code} ${path}"
+  [[ "$code" == 308 ]] || fail=1
 done
 
 # next/image needs sharp's native binaries; without them it serves the original unresized.
