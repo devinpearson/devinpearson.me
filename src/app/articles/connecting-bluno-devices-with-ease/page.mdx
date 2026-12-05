@@ -27,7 +27,7 @@ When using the Bluno link, there are two Bluetooth devices you need to make sure
 
 To kick this off, you will need to open the Arduino IDE and connect your Romeo board via USB to the pc. Leave the Bluno link dongle unplugged during this step. Open the Serial monitor and set the line endings to "No line ending" and send "+++".
 
-<Image src={blunoConsole1} alt="" />
+<Image src={blunoConsole1} alt="Arduino serial monitor set to No line ending, with +++ typed ready to send" />
 It will return "Enter AT Mode" you are now talking directly to the Bluetooth module on the Romeo board.
 
 While in this mode, you need to send line endings by setting them to "Both NL & CR".
@@ -37,7 +37,7 @@ Now we are ready to send commands.
 send the following:
 > AT+SETTING=DEFAULT
 
-<Image src={blunoConsole2} alt="" />
+<Image src={blunoConsole2} alt="Serial monitor showing Enter AT Mode, set to Both NL & CR, with AT+SETTING=DEFAULT typed" />
 It should return with OK. This command sets the Romeo board to PERIPHERAL mode, which means it's expecting to link and receive commands from another device, and that device will be your Bluno link.
 
 To save the settings and leave the AT mode send: 
@@ -45,14 +45,14 @@ To save the settings and leave the AT mode send:
 
 You can now unplug your Romeo board.
 
-<Image src={blunoConsole3} alt="" />
+<Image src={blunoConsole3} alt="Serial monitor showing OK after the settings command, with AT+EXIT typed" />
 Once you have unplugged your Romeo board, plug in the Bluno link dongle. Select the correct serial port. It shows up as an Arduino Uno in the serial port options.
 
 Doing the same steps as before, you will set up the bluno dongle as a CENTRAL device.
 
 set line endings to "No line endings" and send +++
 
-<Image src={blunoConsole4} alt="" />
+<Image src={blunoConsole4} alt="Serial monitor for the Bluno link dongle showing Enter AT Mode, with AT+SETTING=DEFCENTRAL typed" />
 It will respond with: 
 > Enter AT Mode
 
@@ -61,13 +61,13 @@ Set the line endings to "Both NL & CR".
 Set it to central by sending the following command:
 > AT+SETTING=DEFCENTRAL
 
-<Image src={blunoConsole4} alt="" />
+<Image src={blunoConsole4} alt="Serial monitor for the Bluno link dongle showing Enter AT Mode, with AT+SETTING=DEFCENTRAL typed" />
 It will respond with OK.
 
 You can now exit by sending:
 > AT+EXIT
 
-<Image src={blunoConsole3} alt="" />
+<Image src={blunoConsole3} alt="Serial monitor showing OK after the settings command, with AT+EXIT typed" />
 Unplug your Bluno link few seconds and then plug it back in.
 
 You can now plug your Romeo board into an external power source. This power source can be a power bank or via the power jack, and leaving it plugged into your computer will prevent serial communication over Bluetooth.
