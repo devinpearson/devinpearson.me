@@ -13,7 +13,17 @@ const projects = [
     name: 'Toastmasters Performance Dashboards',
     description:
       'Interactive dashboards for club, area, division and district performance: membership growth, club health, payments and Distinguished progress, with history, so leaders can spot trends and risks earlier.',
-    link: { href: 'https://reports.devinpearson.me', label: 'reports.devinpearson.me' },
+    link: {
+      href: 'https://reports.devinpearson.me',
+      label: 'reports.devinpearson.me',
+    },
+    logo: iconAcademicCap,
+  },
+  {
+    name: 'More Toastmasters tools',
+    description:
+      'Seven free tools for clubs and leaders, from contest tallying and meeting procedure training to invoices, short links and a December speaking challenge.',
+    link: { href: '/toastmasters', label: 'See all Toastmasters tools' },
     logo: iconAcademicCap,
   },
   {
@@ -27,28 +37,40 @@ const projects = [
     name: 'Investec Programmable Card Emulator',
     description:
       'A emulator for Investec banks programmable card code system. it uses nodes VM feature to run code in a sandboxed environment.',
-    link: { href: 'https://github.com/devinpearson/programmable-card-code-emulator', label: 'github.com' },
+    link: {
+      href: 'https://github.com/devinpearson/programmable-card-code-emulator',
+      label: 'github.com',
+    },
     logo: iconCreditCard,
   },
   {
     name: 'Programmed a Boston Dynamics Spot',
     description:
       'I was asked to assist the University of Johannesburg with their Boston Dynamics robot. I helped program its first steps to demo to media and the university chancellor.',
-    link: { href: 'https://x.com/devin_pearson/status/1435562945438752770?s=20', label: 'x.com' },
+    link: {
+      href: 'https://x.com/devin_pearson/status/1435562945438752770?s=20',
+      label: 'x.com',
+    },
     logo: iconAcademicCap,
   },
   {
     name: 'MyMonero Monero Client',
     description:
       'Recreated a very complex library into a new JS package that used a WASM with decent error handling.',
-    link: { href: 'https://github.com/mymonero/mymonero-utils/tree/master/packages/mymonero-monero-client', label: 'github.com' },
+    link: {
+      href: 'https://github.com/mymonero/mymonero-utils/tree/master/packages/mymonero-monero-client',
+      label: 'github.com',
+    },
     logo: iconWallet,
   },
   {
     name: 'EskomSePush Electronic Badge',
     description:
       'Built a loadshedding status badge for a community challenge that worked when the power was off.',
-    link: { href: 'https://x.com/devin_pearson/status/1585967183448125440?s=20', label: 'x.com' },
+    link: {
+      href: 'https://x.com/devin_pearson/status/1585967183448125440?s=20',
+      label: 'x.com',
+    },
     logo: iconBoltSlash,
   },
 ]
