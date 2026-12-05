@@ -2,22 +2,43 @@ import { type Metadata } from 'next'
 
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
+import {
+  personJsonLd,
+  siteDescription,
+  siteName,
+  siteTitle,
+  siteUrl,
+  twitterHandle,
+} from '@/lib/site'
 
 import '@/styles/tailwind.css'
 import '@/styles/prism.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     template: '%s - Devin Pearson',
-    default:
-      'Devin Pearson - Platform engineer, open source developer, and speaker',
+    default: siteTitle,
   },
-  description:
-    'I’m Devin, a platform engineer and engineering leader in Johannesburg, South Africa, working on API platforms, developer experience and open source tools.',
+  description: siteDescription,
+  authors: [{ name: 'Devin Pearson', url: siteUrl }],
+  creator: 'Devin Pearson',
   alternates: {
+    canonical: './',
     types: {
-      'application/rss+xml': `${process.env.NEXT_PUBLIC_SITE_URL}/feed.xml`,
+      'application/rss+xml': `${siteUrl}/feed.xml`,
     },
+  },
+  openGraph: {
+    type: 'website',
+    siteName,
+    locale: 'en_ZA',
+    url: './',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: twitterHandle,
+    creator: twitterHandle,
   },
 }
 
@@ -29,6 +50,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="flex h-full bg-zinc-50 dark:bg-black">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd()).replace(/</g, '\\u003c'),
+          }}
+        />
         <Providers>
           <div className="flex w-full">
             <Layout>{children}</Layout>

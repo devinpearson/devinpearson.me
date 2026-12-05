@@ -5,11 +5,7 @@ import clsx from 'clsx'
 import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
-import {
-  GitHubIcon,
-  LinkedInIcon,
-  XIcon,
-} from '@/components/SocialIcons'
+import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/SocialIcons'
 import logoMyMonero from '@/images/logos/mymonero.svg'
 import logoGlobee from '@/images/logos/globee.svg'
 import logoSlazLabs from '@/images/logos/slaz.svg'
@@ -20,6 +16,8 @@ import image3 from '@/images/photos/talking.jpg'
 import image4 from '@/images/photos/peek.jpg'
 import image5 from '@/images/photos/dino.jpg'
 import { type ArticleWithSlug, getAllArticles } from '@/lib/articles'
+import { type BlogPost, getLatestBlogPosts } from '@/lib/blog'
+import { blogUrl } from '@/lib/site'
 import { formatDate } from '@/lib/formatDate'
 
 function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -116,6 +114,62 @@ function Article({ article }: { article: ArticleWithSlug }) {
       <Card.Description>{article.description}</Card.Description>
       <Card.Cta>Read article</Card.Cta>
     </Card>
+  )
+}
+
+function BlogPostCard({ post }: { post: BlogPost }) {
+  return (
+    <Card as="article">
+      <Card.Title href={post.url}>{post.title}</Card.Title>
+      <Card.Eyebrow as="time" dateTime={post.date} decorate>
+        {formatDate(post.date)}
+      </Card.Eyebrow>
+      {post.description && (
+        <Card.Description>{post.description}</Card.Description>
+      )}
+      <Card.Cta>Read on the blog</Card.Cta>
+    </Card>
+  )
+}
+
+function LatestWriting({
+  posts,
+  articles,
+}: {
+  posts: Array<BlogPost>
+  articles: Array<ArticleWithSlug>
+}) {
+  if (posts.length === 0) {
+    return (
+      <div className="flex flex-col gap-16">
+        {articles.map((article) => (
+          <Article key={article.slug} article={article} />
+        ))}
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex flex-col gap-16">
+      <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+        Latest from{' '}
+        <Link
+          href={blogUrl}
+          className="text-teal-500 hover:text-teal-600 dark:text-teal-400 dark:hover:text-teal-300"
+        >
+          my blog
+        </Link>
+      </h2>
+      {posts.map((post) => (
+        <BlogPostCard key={post.url} post={post} />
+      ))}
+      <Link
+        href={blogUrl}
+        className="text-sm font-medium text-teal-500 hover:text-teal-600 dark:text-teal-400 dark:hover:text-teal-300"
+      >
+        All posts on blog.devinpearson.me <span aria-hidden="true">→</span>
+      </Link>
+    </div>
   )
 }
 
@@ -303,7 +357,11 @@ function Resume() {
 
   return (
     <RoleList title="Work" icon={BriefcaseIcon} roles={resume}>
-      <Button href="/Devin-Pearson-Resume.pdf" variant="secondary" className="group mt-6 w-full">
+      <Button
+        href="/Devin-Pearson-Resume.pdf"
+        variant="secondary"
+        className="group mt-6 w-full"
+      >
         Download CV
         <ArrowDownIcon className="h-4 w-4 stroke-zinc-400 transition group-active:stroke-zinc-600 dark:group-hover:stroke-zinc-50 dark:group-active:stroke-zinc-50" />
       </Button>
@@ -333,8 +391,31 @@ function Leadership() {
     },
   ]
 
-  return <RoleList title="Volunteer leadership" icon={MicrophoneIcon} roles={roles} />
+  return (
+    <RoleList
+      title="Volunteer leadership"
+      icon={MicrophoneIcon}
+      roles={roles}
+    />
+  )
 }
+
+const photos = [
+  {
+    src: image1,
+    alt: 'Devin in a straw hat and sunglasses, outdoors on a sunny veranda',
+  },
+  { src: image2, alt: 'Devin dozing in a black hoodie' },
+  {
+    src: image3,
+    alt: 'Devin speaking with a microphone in front of a projected slide',
+  },
+  { src: image4, alt: 'Devin peeking through the opening of a red inflatable' },
+  {
+    src: image5,
+    alt: 'Devin taking a mirror selfie in a green dinosaur onesie',
+  },
+]
 
 function Photos() {
   let rotations = ['rotate-2', '-rotate-2', 'rotate-2', 'rotate-2', '-rotate-2']
@@ -342,17 +423,17 @@ function Photos() {
   return (
     <div className="mt-16 sm:mt-20">
       <div className="-my-4 flex justify-center gap-5 overflow-hidden py-4 sm:gap-8">
-        {[image1, image2, image3, image4, image5].map((image, imageIndex) => (
+        {photos.map((photo, imageIndex) => (
           <div
-            key={image.src}
+            key={photo.src.src}
             className={clsx(
               'relative aspect-[9/10] w-44 flex-none overflow-hidden rounded-xl bg-zinc-100 sm:w-72 sm:rounded-2xl dark:bg-zinc-800',
               rotations[imageIndex % rotations.length],
             )}
           >
             <Image
-              src={image}
-              alt=""
+              src={photo.src}
+              alt={photo.alt}
               sizes="(min-width: 640px) 18rem, 11rem"
               className="absolute inset-0 h-full w-full object-cover"
             />
@@ -363,8 +444,15 @@ function Photos() {
   )
 }
 
+// Re-render at most hourly so new blog posts show up without a deploy. Must be a literal;
+// keep it in step with BLOG_REVALIDATE_SECONDS in src/lib/blog.ts.
+export const revalidate = 3600
+
 export default async function Home() {
-  let articles = (await getAllArticles()).slice(0, 4)
+  let [posts, articles] = await Promise.all([
+    getLatestBlogPosts(4),
+    getAllArticles().then((articles) => articles.slice(0, 4)),
+  ])
 
   return (
     <>
@@ -381,7 +469,11 @@ export default async function Home() {
             Southern Africa.
           </p>
           <div className="mt-6 flex gap-6">
-            <SocialLink href="https://twitter.com/devin_pearson" aria-label="Follow on X" icon={XIcon} />
+            <SocialLink
+              href="https://twitter.com/devin_pearson"
+              aria-label="Follow on X"
+              icon={XIcon}
+            />
             <SocialLink
               href="https://github.com/devinpearson"
               aria-label="Follow on GitHub"
@@ -398,11 +490,7 @@ export default async function Home() {
       <Photos />
       <Container className="mt-24 md:mt-28">
         <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
-          <div className="flex flex-col gap-16">
-            {articles.map((article) => (
-              <Article key={article.slug} article={article} />
-            ))}
-          </div>
+          <LatestWriting posts={posts} articles={articles} />
           <div className="space-y-10 lg:pl-16 xl:pl-24">
             {/* <Newsletter /> */}
             <Resume />
