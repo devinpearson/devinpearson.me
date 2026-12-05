@@ -5,12 +5,20 @@ import { blogUrl } from '@/lib/site'
 export interface BlogPost {
   title: string
   url: string
+  // YYYY-MM-DD in Johannesburg time, the format formatDate() and the articles use.
   date: string
   description: string
 }
 
 // How often the homepage re-reads the blog's RSS feed, in seconds.
 export const BLOG_REVALIDATE_SECONDS = 3600
+
+function toLocalDate(pubDate: string) {
+  let date = new Date(pubDate)
+  if (Number.isNaN(date.getTime())) return ''
+  // en-CA formats as YYYY-MM-DD.
+  return date.toLocaleDateString('en-CA', { timeZone: 'Africa/Johannesburg' })
+}
 
 function excerpt(text: string, maxLength = 180) {
   let clean = text.replace(/\s+/g, ' ').trim()
@@ -45,11 +53,11 @@ export async function getLatestBlogPosts(limit = 4): Promise<Array<BlogPost>> {
         return {
           title: $item.children('title').text().trim(),
           url: $item.children('link').text().trim(),
-          date: new Date($item.children('pubDate').text()).toISOString(),
+          date: toLocalDate($item.children('pubDate').text()),
           description: excerpt(description),
         }
       })
-      .filter((post) => post.title && post.url.startsWith(blogUrl))
+      .filter((post) => post.title && post.date && post.url.startsWith(blogUrl))
   } catch {
     return []
   }
