@@ -11,7 +11,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       'toastmasters',
       'projects',
       'speaking',
-      'articles',
       'uses',
     ].map((page) => ({
       url: `${siteUrl}/${page}`,

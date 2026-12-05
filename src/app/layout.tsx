@@ -3,6 +3,7 @@ import { type Metadata } from 'next'
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
 import {
+  blogFeedUrl,
   personJsonLd,
   siteDescription,
   siteName,
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: './',
     types: {
-      'application/rss+xml': `${siteUrl}/feed.xml`,
+      'application/rss+xml': blogFeedUrl,
     },
   },
   openGraph: {

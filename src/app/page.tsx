@@ -17,7 +17,7 @@ import image4 from '@/images/photos/peek.jpg'
 import image5 from '@/images/photos/dino.jpg'
 import { type ArticleWithSlug, getAllArticles } from '@/lib/articles'
 import { type BlogPost, getLatestBlogPosts } from '@/lib/blog'
-import { blogUrl } from '@/lib/site'
+import { blogUrl, mailto } from '@/lib/site'
 import { formatDate } from '@/lib/formatDate'
 
 function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -468,9 +468,15 @@ export default async function Home() {
             banking, and serve as Program Quality Director for Toastmasters in
             Southern Africa.
           </p>
+          <div className="mt-6 flex flex-wrap gap-4">
+            <Button href={mailto()}>Get in touch</Button>
+            <Button href="/speaking#invite" variant="secondary">
+              Invite me to speak
+            </Button>
+          </div>
           <div className="mt-6 flex gap-6">
             <SocialLink
-              href="https://twitter.com/devin_pearson"
+              href="https://x.com/devin_pearson"
               aria-label="Follow on X"
               icon={XIcon}
             />
@@ -491,7 +497,8 @@ export default async function Home() {
       <Container className="mt-24 md:mt-28">
         <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
           <LatestWriting posts={posts} articles={articles} />
-          <div className="space-y-10 lg:pl-16 xl:pl-24">
+          {/* Work comes first on small screens, so engineering visitors see it before the blog. */}
+          <div className="order-first space-y-10 lg:order-none lg:pl-16 xl:pl-24">
             {/* <Newsletter /> */}
             <Resume />
             <Leadership />

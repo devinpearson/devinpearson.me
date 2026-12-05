@@ -4,11 +4,7 @@ import Link from 'next/link'
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
-import {
-  GitHubIcon,
-  LinkedInIcon,
-  XIcon,
-} from '@/components/SocialIcons'
+import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/SocialIcons'
 import portraitImage from '@/images/portrait.jpg'
 
 function SocialLink({
@@ -108,19 +104,18 @@ export default function About() {
               coordinated the first ICANN technical integration assessment in
               South Africa. From there I worked on APIs for mobile and frontend
               teams at Webfluential and Lava Lamp Lab, and then moved into
-              payments and crypto as software architect and team lead at
-              GloBee and lead maintainer of MyMonero, looking after its
-              development, DevOps, releases and support.
+              payments and crypto as software architect and team lead at GloBee
+              and lead maintainer of MyMonero, looking after its development,
+              DevOps, releases and support.
             </p>
             <p>
               As Head of Engineering at Slaz Labs I led a team developing new
               offerings. Today I’m an API Platform Engineer at Investec, after
               three years on its developer experience team: I work on the API
-              platforms, tooling and standards that make it easy for
-              developers to build on the bank, and I’ve built a lot of open
-              source tooling for Investec’s programmable banking community
-              along the way. I also run Reline Digital, building software for
-              clients.
+              platforms, tooling and standards that make it easy for developers
+              to build on the bank, and I’ve built a lot of open source tooling
+              for Investec’s programmable banking community along the way. I
+              also run Reline Digital, building software for clients.
             </p>
             <p>
               Outside of code I’m a Distinguished Toastmaster. I serve as
@@ -133,34 +128,64 @@ export default function About() {
             </p>
             <p>
               Most of what I know I taught myself, and I’m still learning: I’m
-              currently completing a Postgraduate Diploma in Management
-              Practice at Henley Business School Africa.
+              currently completing a Postgraduate Diploma in Management Practice
+              at Henley Business School Africa.
             </p>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2">
             <AboutList title="Education">
-              <li>Postgraduate Diploma in Management Practice, Henley Business School Africa (in progress)</li>
-              <li>Advanced Diploma in Management Practice, Henley Business School Africa, 2026</li>
-              <li>Advanced Certificate in Management Practice, Henley Business School Africa, 2025</li>
-              <li>Certificate in Business Analysis, Faculty Training Institute, 2014</li>
-              <li>Diploma in Information Systems (Software Development), Computer Training Institute, 2008</li>
+              <li>
+                Postgraduate Diploma in Management Practice, Henley Business
+                School Africa (in progress)
+              </li>
+              <li>
+                Advanced Diploma in Management Practice, Henley Business School
+                Africa, 2026
+              </li>
+              <li>
+                Advanced Certificate in Management Practice, Henley Business
+                School Africa, 2025
+              </li>
+              <li>
+                Certificate in Business Analysis, Faculty Training Institute,
+                2014
+              </li>
+              <li>
+                Diploma in Information Systems (Software Development), Computer
+                Training Institute, 2008
+              </li>
             </AboutList>
             <AboutList title="Certifications">
               <li>Microsoft Certified: Azure AI Fundamentals, 2026</li>
               <li>Microsoft Certified: Azure Fundamentals, 2025</li>
               <li>Distinguished Toastmaster (DTM)</li>
             </AboutList>
+            <AboutList title="What I work with">
+              <li>API platforms, API design and standards</li>
+              <li>Developer experience and developer tooling</li>
+              <li>TypeScript, Node.js and PHP</li>
+              <li>Programmable banking and payments</li>
+              <li>Microsoft Azure</li>
+            </AboutList>
           </div>
         </div>
         <div className="lg:pl-20">
           <ul role="list">
-            <SocialLink href="https://twitter.com/devin_pearson" icon={XIcon}>
+            <SocialLink href="https://x.com/devin_pearson" icon={XIcon}>
               Follow on X
             </SocialLink>
-            <SocialLink href="https://github.com/devinpearson" icon={GitHubIcon} className="mt-4">
+            <SocialLink
+              href="https://github.com/devinpearson"
+              icon={GitHubIcon}
+              className="mt-4"
+            >
               Follow on GitHub
             </SocialLink>
-            <SocialLink href="https://www.linkedin.com/in/pearsondevin" icon={LinkedInIcon} className="mt-4">
+            <SocialLink
+              href="https://www.linkedin.com/in/pearsondevin"
+              icon={LinkedInIcon}
+              className="mt-4"
+            >
               Follow on LinkedIn
             </SocialLink>
             <SocialLink

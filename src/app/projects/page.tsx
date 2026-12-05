@@ -7,6 +7,7 @@ import iconAcademicCap from '@/images/icons/academic-cap.svg'
 import iconBoltSlash from '@/images/icons/bolt-slash.svg'
 import iconWallet from '@/images/icons/wallet.svg'
 import iconCreditCard from '@/images/icons/credit-card.svg'
+import iconCodeBracket from '@/images/icons/code-bracket.svg'
 
 const projects = [
   {
@@ -20,6 +21,16 @@ const projects = [
     logo: iconAcademicCap,
   },
   {
+    name: 'Toastmasters Dashboards API and AI connector',
+    description:
+      'An open API over the same daily Toastmasters data, plus an AI connector so leaders can ask questions about their clubs, areas and divisions in plain language.',
+    link: {
+      href: 'https://reports.devinpearson.me/api-docs',
+      label: 'API docs',
+    },
+    logo: iconCodeBracket,
+  },
+  {
     name: 'More Toastmasters tools',
     description:
       'Free tools for clubs and leaders, from contest tallying and meeting procedure training to a new-member path, invoices, short links and a December speaking challenge.',
@@ -30,16 +41,19 @@ const projects = [
     name: 'Investec Programmable Banking CLI',
     description:
       'A command-line app for managing Investec programmable card code from your editor, with AI-generated card code and a local simulator to test it before deploying.',
-    link: { href: 'https://github.com/devinpearson/ipb', label: 'github.com' },
+    link: {
+      href: 'https://github.com/devinpearson/ipb',
+      label: 'devinpearson/ipb on GitHub',
+    },
     logo: iconCreditCard,
   },
   {
     name: 'Investec Programmable Card Emulator',
     description:
-      'A emulator for Investec banks programmable card code system. it uses nodes VM feature to run code in a sandboxed environment.',
+      'An emulator for Investec’s programmable card code. It uses Node’s VM module to run code in a sandboxed environment.',
     link: {
       href: 'https://github.com/devinpearson/programmable-card-code-emulator',
-      label: 'github.com',
+      label: 'devinpearson/programmable-card-code-emulator on GitHub',
     },
     logo: iconCreditCard,
   },
@@ -49,7 +63,7 @@ const projects = [
       'I was asked to assist the University of Johannesburg with their Boston Dynamics robot. I helped program its first steps to demo to media and the university chancellor.',
     link: {
       href: 'https://x.com/devin_pearson/status/1435562945438752770?s=20',
-      label: 'x.com',
+      label: 'See the post on X',
     },
     logo: iconAcademicCap,
   },
@@ -59,7 +73,7 @@ const projects = [
       'Recreated a very complex library into a new JS package that used a WASM with decent error handling.',
     link: {
       href: 'https://github.com/mymonero/mymonero-utils/tree/master/packages/mymonero-monero-client',
-      label: 'github.com',
+      label: 'mymonero/mymonero-utils on GitHub',
     },
     logo: iconWallet,
   },
@@ -69,7 +83,7 @@ const projects = [
       'Built a loadshedding status badge for a community challenge that worked when the power was off.',
     link: {
       href: 'https://x.com/devin_pearson/status/1585967183448125440?s=20',
-      label: 'x.com',
+      label: 'See the post on X',
     },
     logo: iconBoltSlash,
   },
@@ -95,7 +109,7 @@ export default function Projects() {
   return (
     <SimpleLayout
       title="Projects I’m proud of."
-      intro="I love working on small projects that interest me, many havent made it here but I’m sure many more will in future."
+      intro="I love working on small projects that interest me, many haven’t made it here yet, but more will in future."
     >
       <ul
         role="list"
